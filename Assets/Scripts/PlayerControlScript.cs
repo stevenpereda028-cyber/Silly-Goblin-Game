@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class PlayerScript : MonoBehaviour
+public class PlayerControlScript : MonoBehaviour
 {
     //Personal variables
     public float Speed = 5;
-    public float JumpHeight = 5;
-    public float Gravity = 5;
+    public float JumpHeight = 10;
+    public float Gravity = 3;
     public float Hit = 0;
     public bool OnGround = false;
     public int HP = 3;
@@ -21,7 +21,7 @@ public class PlayerScript : MonoBehaviour
     public Rigidbody2D RB;
     public Collider2D Coll;
     public TextMeshPro Health;
-    public TextMeshPro Kills;
+    public TextMeshPro KillCount;
 
 
     void Start()
@@ -61,16 +61,16 @@ public class PlayerScript : MonoBehaviour
 
         //Limiting play space to 30 and -30 X Axis
 
-        if (T.position.x < 30f)
-        {
-            Vector3 pos = T.position;
-            pos.x = 30f;
-            T.position = pos;
-        }
-        if (T.position.x > -30f)
+        if (T.position.x < -30f)
         {
             Vector3 pos = T.position;
             pos.x = -30f;
+            T.position = pos;
+        }
+        if (T.position.x > 30f)
+        {
+            Vector3 pos = T.position;
+            pos.x = 30f;
             T.position = pos;
         }
     }
@@ -85,10 +85,10 @@ public class PlayerScript : MonoBehaviour
         OnGround = true;
 
         //If what I hit was an enemy. . .
-        GoblinScript es = other.gameObject.GetComponent<GoblinScript>();
-        if (es != null)
+        GoblinScript Attack = other.gameObject.GetComponent<GoblinScript>();
+        if (Attack != null)
         {
-           
+           HP--;
         }
     }
 
@@ -101,7 +101,7 @@ public class PlayerScript : MonoBehaviour
     public void 
         UpdateCount()
     {
-        ScoreText.text = "Goblins Slain;" + Kills;
+        KillCount.text = "Goblins Slain;" + Kills;
     }
 
 }
