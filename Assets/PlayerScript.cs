@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -25,7 +26,7 @@ public class PlayerScript : MonoBehaviour
 
     void Start()
     {
-        
+        RB.gravityScale = Gravity;
     }
 
     
@@ -78,22 +79,20 @@ public class PlayerScript : MonoBehaviour
     {
         return OnGround;
     }
-
     private void OnCollisionEnter2D(Collision2D other)
-    {
+    {  
         //If I collide with something solid, mark me as being on the ground
         OnGround = true;
 
-         //If what I hit was an enemy. . .
+        //If what I hit was an enemy. . .
         GoblinScript es = other.gameObject.GetComponent<GoblinScript>();
-        if (Hit es != null)
+        if (es != null)
         {
            
         }
-
     }
 
-     private void OnCollisionExit2D(Collision2D other)
+    private void OnCollisionExit2D(Collision2D other)
     {
         //If I stop touching something solid, mark me as not being on the ground
         OnGround = false;
