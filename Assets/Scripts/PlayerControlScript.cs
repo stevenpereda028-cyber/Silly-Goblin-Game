@@ -12,7 +12,7 @@ public class PlayerControlScript : MonoBehaviour
     public float JumpHeight = 10;
     public float JumpDelay = 1.5f;
     public float Gravity = 3;
-    public float Hit = 0;
+    public float AttackDelay = 1f;
     public bool OnGround = false;
     public int HP = 3;
     public int Kills = 0;
@@ -34,16 +34,17 @@ public class PlayerControlScript : MonoBehaviour
     
     void Update()
     {
+        //Player controls
         Vector2 vel = RB.linearVelocity;
 
         if (Keyboard.current.dKey.isPressed)
         { 
-            //If I hit right, move right
+            //If I hit D key, move right
             vel.x = Speed;
         }
         else if (Keyboard.current.aKey.isPressed)
         { 
-            //If I hit left, move right
+            //If I hit A key, move right
             vel.x = -Speed;
         }
         else
@@ -51,8 +52,15 @@ public class PlayerControlScript : MonoBehaviour
             vel.x = 0;
         }
 
+        //If Player hits E key, will Attack, Only after timer is up
+        AttackDelay += Time.deltaTime;
+        if (Keyboard.current.eKey.isPressed && AttackDelay >= 1f)
+        {
+            //Insert Weapon Hitbox Here
+            AttackDelay = 0f;
+        }
 
-        //If I hit SpaceBar and can jump,only after grounded and timer is up
+        //If Player hit SpaceBar, will jump, only after grounded and timer is up
         JumpDelay += Time.deltaTime;
         if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump() && JumpDelay >= 1.5f)
         { 
@@ -60,7 +68,6 @@ public class PlayerControlScript : MonoBehaviour
             JumpDelay = 0f;
         }
 
-        //Here I actually feed the Rigidbody the movement I want
         RB.linearVelocity = vel;
 
 
@@ -83,24 +90,26 @@ public class PlayerControlScript : MonoBehaviour
 
     }
 
-
+    //Checks OnCollision Enter/Exit to see what state the player is in [On ground or Not]
     public bool CanJump()
     {
         return OnGround;
     }
 
 
-
+    //Collision interaction with Goblins and Ground
     private void OnCollisionEnter2D(Collision2D other)
     {  
         //If I collide with something solid, mark me as being on the ground
         OnGround = true;
 
-        //If what I hit was an enemy. . .
+        //If what I collided was a Goblin
         GoblinScript Attacked = other.gameObject.GetComponent<GoblinScript>();
         if (Attacked != null)
         {
-           HP--;
+            //Lose 1 HP
+            HP--;
+            //Recoil from attack
         }
     }
 
@@ -113,7 +122,7 @@ public class PlayerControlScript : MonoBehaviour
     public void 
         UpdateCount()
     {
-        KillCount.text = "Goblins Slain;" + Kills;
+        KillCount.text = "Goblins Slain:" + Kills;
     }
 
 }

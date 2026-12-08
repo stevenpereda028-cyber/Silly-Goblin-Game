@@ -9,7 +9,7 @@ public class GoblinScript : MonoBehaviour
     //Personal Variables
     public float Speed = 5;
     public float Stun = 0;
-    public int HP = 3;
+    public int HP = 2;
    
     void Start()
     {
@@ -31,14 +31,17 @@ public class GoblinScript : MonoBehaviour
             //Don't run any of the code below, because I'm stunned
             return;
         }
+
+        if (HP <= 0) 
+        {
+            Destroy(gameObject);
+        }
+
     }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        //If I collide with something solid, mark me as being on the ground
-        
-
-        //If what I hit was an enemy. . .
+        //If what Goblin was hit by was a Sword HitBox
         PlayerControlScript Attacked = other.gameObject.GetComponent<PlayerControlScript>();
         if (Attacked != null)
         {
@@ -46,13 +49,15 @@ public class GoblinScript : MonoBehaviour
             HP--;
             //Stun duration
             Stun = 0.75f;
-            //Direction to be thrown
-            Vector2 vel = new Vector2(5, 5);
-            //If the monster's to my right, throw me left
-            if (other.transform.position.x > transform.position.x)
-                vel.x *= -1;
-            //And toss me
-            RB.AddForce(vel, ForceMode2D.Impulse);
+            //Direction to be thrown [WIP]
+
+
+            //Vector2 vel = new Vector2(5, 5);
+            ////If the monster's to my right, throw me left
+            //if (other.transform.position.x > transform.position.x)
+            //    vel.x *= -1;
+            ////And toss me
+            //RB.AddForce(vel, ForceMode2D.Impulse);
         }
     }
 }
