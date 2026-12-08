@@ -1,6 +1,7 @@
-using UnityEngine;
-using TMPro;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -9,6 +10,7 @@ public class PlayerControlScript : MonoBehaviour
     //Personal variables
     public float Speed = 5;
     public float JumpHeight = 10;
+    public float JumpDelay = 1.5f;
     public float Gravity = 3;
     public float Hit = 0;
     public bool OnGround = false;
@@ -49,10 +51,13 @@ public class PlayerControlScript : MonoBehaviour
             vel.x = 0;
         }
 
-        //If I hit Z and can jump, jump
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump())
+
+        //If I hit SpaceBar and can jump,only after grounded and timer is up
+        JumpDelay += Time.deltaTime;
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump() && JumpDelay >= 1.5f)
         { 
             vel.y = JumpHeight;
+            JumpDelay = 0f;
         }
 
         //Here I actually feed the Rigidbody the movement I want
@@ -73,20 +78,27 @@ public class PlayerControlScript : MonoBehaviour
             pos.x = 30f;
             T.position = pos;
         }
+
+
+
     }
+
 
     public bool CanJump()
     {
         return OnGround;
     }
+
+
+
     private void OnCollisionEnter2D(Collision2D other)
     {  
         //If I collide with something solid, mark me as being on the ground
         OnGround = true;
 
         //If what I hit was an enemy. . .
-        GoblinScript Attack = other.gameObject.GetComponent<GoblinScript>();
-        if (Attack != null)
+        GoblinScript Attacked = other.gameObject.GetComponent<GoblinScript>();
+        if (Attacked != null)
         {
            HP--;
         }
