@@ -11,6 +11,8 @@ public class PlayerControlScript : MonoBehaviour
     public float Speed = 5;
     public float JumpHeight = 10;
     public float JumpDelay = 1.5f;
+    public float AttackDelay = 1f;
+    public float HD = 0.25f;
     public float Gravity = 3;
     public bool OnGround = false;
     public int HP = 3;
@@ -18,12 +20,13 @@ public class PlayerControlScript : MonoBehaviour
 
     //Components for Unity
     public Transform T;
+    public Transform WpnD;
     public SpriteRenderer SR;
     public Rigidbody2D RB;
     public Collider2D Coll;
     public TextMeshPro Health;
     public TextMeshPro KillCount;
-    
+    public GameObject SHB;
 
 
     void Start()
@@ -66,6 +69,15 @@ public class PlayerControlScript : MonoBehaviour
 
         RB.linearVelocity = vel;
 
+        //If Player hits E key, will Attack, Only after timer is up
+        AttackDelay += Time.deltaTime;
+        if (Keyboard.current.eKey.isPressed && AttackDelay >= 1f)
+        {
+            //Send attack signal
+            swing();
+            //Attack cooldown
+            AttackDelay = 0f;
+        }
 
         //Limiting play space to 30 and -30 X Axis
 
@@ -82,6 +94,17 @@ public class PlayerControlScript : MonoBehaviour
             T.position = pos;
         }
 
+    }
+
+    void swing()
+    {
+        Instantiate(SHB, WpnD.position, WpnD.rotation);
+
+        HD -= Time.deltaTime;
+        if (HD >= 0f)
+        {
+            Destroy(gameObject);
+        }
     }
 
     //Checks OnCollision Enter/Exit to see what state the player is in [On ground or Not]

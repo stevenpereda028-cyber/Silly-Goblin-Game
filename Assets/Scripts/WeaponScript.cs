@@ -7,9 +7,10 @@ using UnityEngine.InputSystem;
 
 
 public class WeaponScript : MonoBehaviour
-{   
+{
     //Personal variables
     public float AttackDelay = 1f;
+    public float HD = 0.25f;
 
     //For Unity
     public Transform WpnD;
@@ -17,7 +18,7 @@ public class WeaponScript : MonoBehaviour
 
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -37,5 +38,11 @@ public class WeaponScript : MonoBehaviour
     void swing()
     {
         Instantiate(SHB, WpnD.position, WpnD.rotation);
+
+        HD -= Time.deltaTime;
+        if (HD >= 0f)
+        {
+            Destroy(gameObject);
+        }
     }
 }
