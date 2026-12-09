@@ -9,7 +9,7 @@ public class PlayerControlScript : MonoBehaviour
 {
     //Personal variables
     public float Speed = 5;
-    public float JumpHeight = 10;
+    public float JumpHeight = 12.5f;
     public float JumpDelay = 1.5f;
     public float AttackDelay = 1f;
     public float HD = 0.25f;
@@ -27,7 +27,6 @@ public class PlayerControlScript : MonoBehaviour
     public TextMeshPro Health;
     public TextMeshPro KillCount;
     public GameObject SHB;
-
 
     void Start()
     {
@@ -71,7 +70,7 @@ public class PlayerControlScript : MonoBehaviour
 
         //If Player hits E key, will Attack, Only after timer is up
         AttackDelay += Time.deltaTime;
-        if (Keyboard.current.eKey.isPressed && AttackDelay >= 1f)
+        if (Keyboard.current.eKey.isPressed && AttackDelay >= 0.75f)
         {
             //Send attack signal
             swing();
@@ -99,12 +98,6 @@ public class PlayerControlScript : MonoBehaviour
     void swing()
     {
         Instantiate(SHB, WpnD.position, WpnD.rotation);
-
-        HD -= Time.deltaTime;
-        if (HD >= 0f)
-        {
-            Destroy(gameObject);
-        }
     }
 
     //Checks OnCollision Enter/Exit to see what state the player is in [On ground or Not]

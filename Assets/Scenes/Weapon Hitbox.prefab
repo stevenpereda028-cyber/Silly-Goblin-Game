@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1854435972638147806}
   - component: {fileID: 3784312055543747353}
+  - component: {fileID: 6929431085900931508}
   m_Layer: 0
   m_Name: Weapon Hitbox
   m_TagString: Untagged
@@ -78,3 +79,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &6929431085900931508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042072997986267896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db3b72ba480cd94d99f44480e1599f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxScript
