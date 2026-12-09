@@ -1,3 +1,5 @@
+using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class GoblinScript : MonoBehaviour
@@ -5,15 +7,17 @@ public class GoblinScript : MonoBehaviour
     //For Unity
     public Rigidbody2D RB;
     public SpriteRenderer SR;
+    public Collider2D Coll;
+    public TextMeshPro KillCount;
 
     //Personal Variables
-    public float Speed = 5;
-    public float Stun = 0;
+    public float Speed = 5f;
+    public float Stun = 0f;
     public int HP = 2;
    
     void Start()
     {
-        
+        //UpdateCount();
     }
 
     void Update()
@@ -32,23 +36,20 @@ public class GoblinScript : MonoBehaviour
             return;
         }
 
-        if (HP <= 0) 
-        {
-            Destroy(gameObject);
-        }
+        
 
     }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
         //If what Goblin was hit by was a Sword HitBox
-        PlayerControlScript Attacked = other.gameObject.GetComponent<PlayerControlScript>();
+        HitboxScript Attacked = other.gameObject.GetComponent<HitboxScript>();
         if (Attacked != null)
         {
             //Take damge on hit
             HP--;
             //Stun duration
-            Stun = 0.75f;
+            Stun = 0.65f;
             //Direction to be thrown [WIP]
 
 
@@ -59,5 +60,17 @@ public class GoblinScript : MonoBehaviour
             ////And toss me
             //RB.AddForce(vel, ForceMode2D.Impulse);
         }
+
+        if (HP <= 0)
+        {
+            Destroy(gameObject);
+            //UpdateCount();
+        }
     }
+
+    /*public void UpdateCount()
+    {
+        KillCount.text = "Goblins Slain: " + Kills;
+    }*/
+
 }

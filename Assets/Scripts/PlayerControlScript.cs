@@ -8,14 +8,14 @@ using UnityEngine.SceneManagement;
 public class PlayerControlScript : MonoBehaviour
 {
     //Personal variables
-    public float Speed = 5;
-    public float JumpHeight = 12.5f;
-    public float JumpDelay = 1.5f;
+    public float Speed = 8f;
+    public float JumpForce = 20f;
+    public float JumpDelay = 1.25f;
     public float AttackDelay = 1f;
     public float HD = 0.25f;
-    public float Gravity = 3;
+    public float Gravity = 5;
     public bool OnGround = false;
-    public int HP = 3;
+    public int HP = 10;
     public int Kills = 0;
 
     //Components for Unity
@@ -25,14 +25,13 @@ public class PlayerControlScript : MonoBehaviour
     public Rigidbody2D RB;
     public Collider2D Coll;
     public TextMeshPro Health;
-    public TextMeshPro KillCount;
+    
     public GameObject SHB;
 
     void Start()
     {
         RB.gravityScale = Gravity;
         UpdateHealth();
-        UpdateCount();
     }
 
     
@@ -58,10 +57,10 @@ public class PlayerControlScript : MonoBehaviour
 
         //If Player hit SpaceBar, will jump, only after grounded and timer is up
         JumpDelay += Time.deltaTime;
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump() && JumpDelay >= 1.5f)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump() && JumpDelay >= 1.25f)
         { 
             //Initiate jump
-            vel.y = JumpHeight;
+            vel.y = JumpForce;
             //Jump cooldown set
             JumpDelay = 0f;
         }
@@ -110,9 +109,12 @@ public class PlayerControlScript : MonoBehaviour
 
     //Collision interaction with Goblins and Ground
     private void OnCollisionEnter2D(Collision2D other)
-    {  
-        //If I collide with something solid, mark me as being on the ground
-        OnGround = true;
+    {
+        GameConditionScript Grounded = other.gameObject.GetComponent<GameConditionScript>();
+        if (Grounded != null)
+        {
+            OnGround = true;
+        }
 
         //If what I collided was a Goblin
         GoblinScript Attacked = other.gameObject.GetComponent<GoblinScript>();
@@ -130,12 +132,11 @@ public class PlayerControlScript : MonoBehaviour
     private void OnCollisionExit2D(Collision2D other)
     {
         //If I stop touching something solid, mark me as not being on the ground
-        OnGround = false;
-    }
-
-    public void UpdateCount()
-    {
-        KillCount.text = "Goblins Slain: " + Kills;
+        GameConditionScript Grounded = other.gameObject.GetComponent<GameConditionScript>();
+        if (Grounded != null)
+        {
+            OnGround = false;
+        }
     }
 
     public void UpdateHealth()
