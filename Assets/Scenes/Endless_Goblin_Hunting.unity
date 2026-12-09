@@ -119,6 +119,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &200774754
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 200774755}
+  - component: {fileID: 200774756}
+  m_Layer: 0
+  m_Name: Weapon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &200774755
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200774754}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 466924963}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &200774756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200774754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06207f8da0dec92408388a4f40225811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &414845786
 GameObject:
   m_ObjectHideFlags: 0
@@ -131,7 +175,7 @@ GameObject:
   - component: {fileID: 414845789}
   - component: {fileID: 414845788}
   m_Layer: 0
-  m_Name: Goblins Slain
+  m_Name: Goblins Slain Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -314,7 +358,7 @@ GameObject:
   - component: {fileID: 466924959}
   - component: {fileID: 466924964}
   m_Layer: 0
-  m_Name: Adventurer
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -468,6 +512,7 @@ Transform:
   - {fileID: 1324832104}
   - {fileID: 614799472}
   - {fileID: 414845787}
+  - {fileID: 200774755}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &466924964
@@ -491,11 +536,13 @@ MonoBehaviour:
   HP: 3
   Kills: 0
   T: {fileID: 466924963}
+  WpnArc: {fileID: 0}
   SR: {fileID: 466924962}
   RB: {fileID: 466924959}
   Coll: {fileID: 466924960}
-  Health: {fileID: 0}
-  KillCount: {fileID: 0}
+  Health: {fileID: 614799473}
+  KillCount: {fileID: 414845788}
+  SHB: {fileID: 2042072997986267896, guid: c4493a90b801e684bba5de098360b7a4, type: 3}
 --- !u!1 &614799471
 GameObject:
   m_ObjectHideFlags: 0

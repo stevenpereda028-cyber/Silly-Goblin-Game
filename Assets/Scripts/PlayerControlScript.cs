@@ -12,7 +12,6 @@ public class PlayerControlScript : MonoBehaviour
     public float JumpHeight = 10;
     public float JumpDelay = 1.5f;
     public float Gravity = 3;
-    public float AttackDelay = 1f;
     public bool OnGround = false;
     public int HP = 3;
     public int Kills = 0;
@@ -24,11 +23,14 @@ public class PlayerControlScript : MonoBehaviour
     public Collider2D Coll;
     public TextMeshPro Health;
     public TextMeshPro KillCount;
+    
 
 
     void Start()
     {
         RB.gravityScale = Gravity;
+        UpdateHealth();
+        UpdateCount();
     }
 
     
@@ -52,19 +54,13 @@ public class PlayerControlScript : MonoBehaviour
             vel.x = 0;
         }
 
-        //If Player hits E key, will Attack, Only after timer is up
-        AttackDelay += Time.deltaTime;
-        if (Keyboard.current.eKey.isPressed && AttackDelay >= 1f)
-        {
-            //Insert Weapon Hitbox Here
-            AttackDelay = 0f;
-        }
-
         //If Player hit SpaceBar, will jump, only after grounded and timer is up
         JumpDelay += Time.deltaTime;
         if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump() && JumpDelay >= 1.5f)
         { 
+            //Initiate jump
             vel.y = JumpHeight;
+            //Jump cooldown set
             JumpDelay = 0f;
         }
 
@@ -86,8 +82,6 @@ public class PlayerControlScript : MonoBehaviour
             T.position = pos;
         }
 
-
-
     }
 
     //Checks OnCollision Enter/Exit to see what state the player is in [On ground or Not]
@@ -96,6 +90,7 @@ public class PlayerControlScript : MonoBehaviour
         return OnGround;
     }
 
+    
 
     //Collision interaction with Goblins and Ground
     private void OnCollisionEnter2D(Collision2D other)
@@ -110,6 +105,9 @@ public class PlayerControlScript : MonoBehaviour
             //Lose 1 HP
             HP--;
             //Recoil from attack
+
+            //Update current HP
+            UpdateHealth();
         }
     }
 
@@ -119,10 +117,13 @@ public class PlayerControlScript : MonoBehaviour
         OnGround = false;
     }
 
-    public void 
-        UpdateCount()
+    public void UpdateCount()
     {
-        KillCount.text = "Goblins Slain:" + Kills;
+        KillCount.text = "Goblins Slain: " + Kills;
     }
 
+    public void UpdateHealth()
+    {
+        Health.text = "HP: " + HP;
+    }
 }
