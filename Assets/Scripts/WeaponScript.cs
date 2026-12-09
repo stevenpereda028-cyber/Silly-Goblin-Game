@@ -36,6 +36,6 @@ public class WeaponScript : MonoBehaviour
 
     void swing()
     {
-        Instantiate(SHB, WpnD.position, WpnD.Rotation);
+        Instantiate(SHB, WpnD.position, WpnD.rotation);
     }
 }
