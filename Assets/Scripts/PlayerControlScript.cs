@@ -17,6 +17,7 @@ public class PlayerControlScript : MonoBehaviour
     public bool OnGround = false;
     public int HP = 10;
     public int Kills = 0;
+    
 
     //Components for Unity
     public Transform T;
@@ -25,13 +26,15 @@ public class PlayerControlScript : MonoBehaviour
     public Rigidbody2D RB;
     public Collider2D Coll;
     public TextMeshPro Health;
-    
+    public TextMeshPro KillCount;
     public GameObject SHB;
+    GoblinScript GoblinDeath;
 
     void Start()
     {
         RB.gravityScale = Gravity;
         UpdateHealth();
+        UpdateCounter();
     }
 
     
@@ -105,7 +108,16 @@ public class PlayerControlScript : MonoBehaviour
         return OnGround;
     }
 
-    
+    void GoblinDeath()
+    {
+        //If Goblin dies
+        GoblinScript GoblinDeath = gameObject.GetComponent<GoblinScript>();
+        if (GoblinDeath != null)
+        {
+            Kills++;
+            UpdateCounter();
+        }
+    }
 
     //Collision interaction with Goblins and Ground
     private void OnCollisionEnter2D(Collision2D other)
@@ -127,7 +139,9 @@ public class PlayerControlScript : MonoBehaviour
             //Update current HP
             UpdateHealth();
         }
+
     }
+
 
     private void OnCollisionExit2D(Collision2D other)
     {
@@ -142,5 +156,10 @@ public class PlayerControlScript : MonoBehaviour
     public void UpdateHealth()
     {
         Health.text = "HP: " + HP;
+    }
+
+    public void UpdateCounter()
+    {
+        KillCount.text = "Goblins Slain: " + Kills;
     }
 }

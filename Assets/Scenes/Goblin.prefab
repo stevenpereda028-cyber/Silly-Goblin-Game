@@ -111,7 +111,7 @@ MonoBehaviour:
   Coll: {fileID: -3804581241489605624}
   Speed: 5
   Stun: 0
-  HP: 3
+  HP: 2
 --- !u!61 &-3804581241489605624
 BoxCollider2D:
   m_ObjectHideFlags: 0

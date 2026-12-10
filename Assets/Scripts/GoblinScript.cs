@@ -1,6 +1,8 @@
 using TMPro;
+using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using Unity.VisualScripting;
 
 public class GoblinScript : MonoBehaviour
 {   
@@ -8,16 +10,16 @@ public class GoblinScript : MonoBehaviour
     public Rigidbody2D RB;
     public SpriteRenderer SR;
     public Collider2D Coll;
-    public TextMeshPro KillCount;
 
     //Personal Variables
     public float Speed = 5f;
     public float Stun = 0f;
     public int HP = 2;
+    
    
     void Start()
     {
-        //UpdateCount();
+     
     }
 
     void Update()
@@ -29,15 +31,18 @@ public class GoblinScript : MonoBehaviour
             
             //Change color to indicate stun and damge taken
             if (Stun > 0)
-                SR.color = Color.gray;
+                SR.color = Color.red;
             else //But if enough time passed, make me not stunned-looking
                 SR.color = Color.white;
             //Don't run any of the code below, because I'm stunned
             return;
         }
-
-        
-
+       
+        if (HP <= 0)
+        {
+            GoblinDeath();
+            Destroy(gameObject);
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -60,17 +65,7 @@ public class GoblinScript : MonoBehaviour
             ////And toss me
             //RB.AddForce(vel, ForceMode2D.Impulse);
         }
-
-        if (HP <= 0)
-        {
-            Destroy(gameObject);
-            //UpdateCount();
-        }
     }
 
-    /*public void UpdateCount()
-    {
-        KillCount.text = "Goblins Slain: " + Kills;
-    }*/
-
+    
 }
