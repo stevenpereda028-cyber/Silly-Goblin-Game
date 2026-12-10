@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameConditionScript : MonoBehaviour
@@ -10,6 +11,7 @@ public class GameConditionScript : MonoBehaviour
     public Transform SpawnerLeft;
     public Transform SpawnerRight;
     public GameObject GoblinPrefab;
+    public static event Action GoblinDeath;
 
     void Start()
     {
@@ -20,5 +22,10 @@ public class GameConditionScript : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void Death()
+    {
+        GoblinDeath?.Invoke();
     }
 }

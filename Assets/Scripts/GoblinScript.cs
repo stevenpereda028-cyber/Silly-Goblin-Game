@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using Unity.VisualScripting;
+using System;
 
 public class GoblinScript : MonoBehaviour
 {   
@@ -10,6 +11,7 @@ public class GoblinScript : MonoBehaviour
     public Rigidbody2D RB;
     public SpriteRenderer SR;
     public Collider2D Coll;
+
 
     //Personal Variables
     public float Speed = 5f;
@@ -40,7 +42,7 @@ public class GoblinScript : MonoBehaviour
        
         if (HP <= 0)
         {
-            GoblinDeath();
+
             Destroy(gameObject);
         }
     }
