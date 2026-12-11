@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 using System;
 
 public class GoblinScript : MonoBehaviour
-{   
+{
     //For Unity
     public Rigidbody2D RB;
     public SpriteRenderer SR;
