@@ -938,13 +938,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   CurrentGameTime: 0
-  MaxTimeReduction: 0.5
+  Breakpoint: 45
   MaximumDelayLeft: 5
   MinimumDelayLeft: 0.5
-  CurrentDelayLeft: 0
+  CurrentDelayLeft: 5
   MaximumDelayRight: 5
   MinimumDelayRight: 0.5
-  CurrentDelayRight: 0
+  CurrentDelayRight: 5
   GoblinPrefab: {fileID: 5976989035982963570, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
   SpawnerLeft: {fileID: 512905139}
   SpawnerRight: {fileID: 11044988}
