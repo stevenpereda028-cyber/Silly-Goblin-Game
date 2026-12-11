@@ -4,6 +4,7 @@ public class GameConditionScript : MonoBehaviour
 {
     //Personal variables
     public float CurrentGameTime;
+    public float MaxTimeReduction = 0.5f;
     public float MaximumDelayLeft = 5f;
     public float MinimumDelayLeft = 0.5f;
     public float CurrentDelayLeft;

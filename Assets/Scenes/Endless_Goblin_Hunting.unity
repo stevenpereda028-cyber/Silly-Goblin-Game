@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &11044987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 11044988}
+  m_Layer: 0
+  m_Name: RightSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &11044988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11044987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.45, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1967283153}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &200774754
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,15 +553,44 @@ MonoBehaviour:
   Gravity: 5
   OnGround: 0
   HP: 10
-  Kills: 0
   T: {fileID: 466924963}
   WpnD: {fileID: 200774755}
   SR: {fileID: 466924962}
   RB: {fileID: 466924959}
   Coll: {fileID: 466924960}
   Health: {fileID: 614799473}
-  KillCount: {fileID: 414845788}
   SHB: {fileID: 2042072997986267896, guid: c4493a90b801e684bba5de098360b7a4, type: 3}
+--- !u!1 &512905138
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 512905139}
+  m_Layer: 0
+  m_Name: LeftSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &512905139
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 512905138}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.45, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1967283153}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &614799471
 GameObject:
   m_ObjectHideFlags: 0
@@ -712,63 +772,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1001 &944789928
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.0528145
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.1122966
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5976989035982963570, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
-      propertyPath: m_Name
-      value: Goblin
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
 --- !u!1 &1324832103
 GameObject:
   m_ObjectHideFlags: 0
@@ -906,6 +909,63 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!1001 &1467675567
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.25402
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.3873065
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1555189616246185321, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5976989035982963570, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+      propertyPath: m_Name
+      value: Goblin
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
 --- !u!1 &1967283151
 GameObject:
   m_ObjectHideFlags: 0
@@ -919,7 +979,7 @@ GameObject:
   - component: {fileID: 1967283155}
   - component: {fileID: 1967283156}
   m_Layer: 0
-  m_Name: City Plaza
+  m_Name: Plaza
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -996,7 +1056,9 @@ Transform:
   m_LocalPosition: {x: 0, y: -4.5, z: 0}
   m_LocalScale: {x: 80, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 512905139}
+  - {fileID: 11044988}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1967283155
@@ -1057,14 +1119,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf52da470239404488fe03e0c3bcfc06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  SpawnDelay: 5
-  SpawnerLeft: {fileID: 0}
-  SpawnerRight: {fileID: 0}
+  CurrentGameTime: 0
+  MaxTimeReduction: 0.5
+  MaximumDelayLeft: 5
+  MinimumDelayLeft: 0.5
+  CurrentDelayLeft: 0
+  MaximumDelayRight: 5
+  MinimumDelayRight: 0.5
+  CurrentDelayRight: 0
   GoblinPrefab: {fileID: 5976989035982963570, guid: a51e992591454ba42a598de6371a2f5b, type: 3}
+  SpawnerLeft: {fileID: 512905139}
+  SpawnerRight: {fileID: 11044988}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 466924963}
   - {fileID: 1967283153}
-  - {fileID: 944789928}
+  - {fileID: 1467675567}

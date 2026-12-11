@@ -36,13 +36,12 @@ public class GoblinScript : MonoBehaviour
                 SR.color = Color.red;
             else //But if enough time passed, make me not stunned-looking
                 SR.color = Color.white;
-            //Don't run any of the code below, because I'm stunned
+            //stun halts all other behaviors, so you don't get hit after dealing damage
             return;
         }
        
         if (HP <= 0)
         {
-
             Destroy(gameObject);
         }
     }
@@ -57,15 +56,6 @@ public class GoblinScript : MonoBehaviour
             HP--;
             //Stun duration
             Stun = 0.65f;
-            //Direction to be thrown [WIP]
-
-
-            //Vector2 vel = new Vector2(5, 5);
-            ////If the monster's to my right, throw me left
-            //if (other.transform.position.x > transform.position.x)
-            //    vel.x *= -1;
-            ////And toss me
-            //RB.AddForce(vel, ForceMode2D.Impulse);
         }
     }
 
